@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Munavar M A — Cybersecurity Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ============================
+   CSS VARIABLES & RESET
+=============================== */
+:root {
+  --black: #000000;
+  --deep: #0a0700;
+  --orange: #ff6a00;
+  --orange-dim: #c14e00;
+  --orange-glow: rgba(255,106,0,0.35);
+  --orange-soft: rgba(255,106,0,0.1);
+  --white: #ffffff;
+  --grey: #888;
+  --grey-light: #aaa;
+  --card-bg: rgba(255,106,0,0.04);
+  --border: rgba(255,106,0,0.18);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'Outfit', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+::selection { background: var(--orange); color: #000; }
+a { color: inherit; text-decoration: none; }
+
+/* ============================
+   CUSTOM CURSOR
+=============================== */
+#cursor {
+  position: fixed; top: 0; left: 0; width: 12px; height: 12px;
+  background: var(--orange); border-radius: 50%; pointer-events: none;
+  z-index: 9999; transform: translate(-50%,-50%);
+  transition: transform 0.08s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s;
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  position: fixed; top: 0; left: 0; width: 40px; height: 40px;
+  border: 1.5px solid var(--orange); border-radius: 50%; pointer-events: none;
+  z-index: 9998; transform: translate(-50%,-50%);
+  transition: transform 0.18s ease, width 0.2s ease, height 0.2s ease, opacity 0.3s;
+  opacity: 0.5;
+}
+body:hover #cursor { opacity: 1; }
+.cursor-grow #cursor { width: 22px; height: 22px; opacity: 0.9; }
+.cursor-grow #cursor-ring { width: 64px; height: 64px; opacity: 0.25; }
+
+/* ============================
+   SCROLL PROGRESS
+=============================== */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--orange), #ffb347);
+  z-index: 9997; width: 0%; transition: width 0.1s linear;
+  box-shadow: 0 0 8px var(--orange);
+}
+
+/* ============================
+   NOISE OVERLAY
+=============================== */
+#noise {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9990; opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* ============================
+   NAV
+=============================== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 48px;
+  backdrop-filter: blur(12px);
+  background: rgba(0,0,0,0.6);
+  border-bottom: 1px solid rgba(255,106,0,0.08);
+  transition: padding 0.3s;
+}
+nav.scrolled { padding: 16px 48px; }
+.nav-logo {
+  font-family: var(--font-mono); font-size: 14px; color: var(--orange);
+  letter-spacing: 0.1em;
+}
+.nav-logo span { color: var(--white); }
+.nav-links { display: flex; gap: 36px; }
+.nav-links a {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--grey);
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+  background: var(--orange); transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--orange); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ============================
+   HERO
+=============================== */
+#hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 0 48px; position: relative; overflow: hidden;
+}
+.hero-bg-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,106,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,106,0,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at 30% 50%, rgba(0,0,0,0.6) 0%, transparent 70%);
+}
+.hero-glow {
+  position: absolute; top: 20%; left: -10%; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,106,0,0.12) 0%, transparent 70%);
+  pointer-events: none; animation: pulse-glow 4s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%,100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+.hero-tag {
+  font-family: var(--font-mono); font-size: 11px; color: var(--orange);
+  letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+  opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--orange); }
+.hero-name {
+  font-family: var(--font-display); font-size: clamp(72px, 12vw, 180px);
+  line-height: 0.88; letter-spacing: -0.02em; color: var(--white);
+  opacity: 0; animation: fadeUp 0.9s 0.35s forwards;
+  position: relative;
+}
+.hero-name .orange { color: var(--orange); }
+.hero-tagline {
+  font-family: var(--font-mono); font-size: clamp(14px, 2vw, 20px);
+  color: var(--grey-light); margin-top: 28px; max-width: 560px;
+  opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+}
+.hero-subtitle {
+  font-family: var(--font-mono); font-size: 12px; color: var(--grey);
+  letter-spacing: 0.1em; margin-top: 16px;
+  opacity: 0; animation: fadeUp 0.9s 0.65s forwards;
+}
+.hero-cta {
+  display: flex; gap: 16px; margin-top: 48px;
+  opacity: 0; animation: fadeUp 0.9s 0.8s forwards;
+}
+.btn-primary {
+  padding: 14px 32px; background: var(--orange); color: #000;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; border: none; cursor: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--orange-glow); }
+.btn-secondary {
+  padding: 14px 32px; background: transparent; color: var(--orange);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; border: 1px solid var(--orange); cursor: none;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,106,0,0.08); }
+.hero-scroll-hint {
+  position: absolute; bottom: 40px; left: 48px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--grey);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 12px;
+  opacity: 0; animation: fadeUp 1s 1.2s forwards;
+}
+.hero-scroll-hint::after {
+  content: ''; display: block; width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--orange), transparent);
+  animation: line-drop 1.5s ease-in-out infinite;
+}
+@keyframes line-drop {
+  0%,100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.5); opacity: 0.3; }
+}
+
+/* PARTICLES */
+.particle {
+  position: absolute; border-radius: 50%;
+  background: var(--orange); pointer-events: none;
+  animation: float-particle linear infinite;
+}
+@keyframes float-particle {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.7; }
+  50% { transform: translateY(-60px) translateX(20px) scale(1.2); opacity: 0.4; }
+  100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.7; }
+}
+
+/* ============================
+   SECTION COMMONS
+=============================== */
+section { padding: 120px 48px; }
+.section-label {
+  font-family: var(--font-mono); font-size: 11px; color: var(--orange);
+  letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--orange); display: block; }
+.section-title {
+  font-family: var(--font-display); font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.9; color: var(--white); margin-bottom: 64px;
+}
+.section-title .orange { color: var(--orange); }
+
+/* REVEAL ANIMATION */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================
+   TERMINAL STRIP
+=============================== */
+#terminal-strip {
+  background: var(--deep); border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 48px; overflow: hidden;
+}
+.terminal-inner {
+  display: flex; gap: 80px;
+  animation: ticker 25s linear infinite;
+  white-space: nowrap;
+}
+.terminal-item {
+  font-family: var(--font-mono); font-size: 12px; color: var(--grey);
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0;
+}
+.terminal-item .prompt { color: var(--orange); }
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ============================
+   ABOUT
+=============================== */
+#about .about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.about-story {
+  font-size: 17px; line-height: 1.85; color: var(--grey-light);
+  font-weight: 300;
+}
+.about-story p + p { margin-top: 20px; }
+.about-story .highlight { color: var(--orange); font-weight: 500; }
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.stat-box {
+  border: 1px solid var(--border); padding: 28px 24px;
+  background: var(--card-bg);
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.stat-box::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--orange); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s;
+}
+.stat-box:hover { border-color: var(--orange); transform: translateY(-4px); }
+.stat-box:hover::before { transform: scaleX(1); }
+.stat-number {
+  font-family: var(--font-display); font-size: 52px; color: var(--orange);
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--font-mono); font-size: 11px; color: var(--grey);
+  letter-spacing: 0.12em; text-transform: uppercase; margin-top: 8px;
+}
+
+/* ============================
+   SKILLS
+=============================== */
+#skills { background: var(--deep); }
+.skills-categories { display: flex; flex-direction: column; gap: 56px; }
+.skill-category-title {
+  font-family: var(--font-mono); font-size: 11px; color: var(--orange);
+  letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.skill-category-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.skill-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.skill-chip {
+  padding: 10px 20px; border: 1px solid var(--border);
+  background: var(--card-bg); font-family: var(--font-mono); font-size: 12px;
+  color: var(--grey-light); letter-spacing: 0.08em;
+  transition: all 0.25s; cursor: none; position: relative; overflow: hidden;
+}
+.skill-chip::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--orange-soft); opacity: 0; transition: opacity 0.25s;
+}
+.skill-chip:hover {
+  color: var(--orange); border-color: var(--orange);
+  box-shadow: 0 0 16px var(--orange-glow); transform: translateY(-2px);
+}
+.skill-chip:hover::before { opacity: 1; }
+
+/* ============================
+   PROJECTS
+=============================== */
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.project-card {
+  border: 1px solid var(--border); background: var(--card-bg);
+  padding: 36px; position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  cursor: none;
+}
+.project-card::before {
+  content: attr(data-secret); position: absolute; bottom: 16px; right: 20px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--orange);
+  opacity: 0; transition: opacity 0.3s; letter-spacing: 0.1em;
+}
+.project-card:hover { border-color: var(--orange); transform: translateY(-6px); box-shadow: 0 16px 48px rgba(255,106,0,0.12); }
+.project-card:hover::before { opacity: 1; }
+.project-number {
+  font-family: var(--font-display); font-size: 64px; color: rgba(255,106,0,0.1);
+  line-height: 1; margin-bottom: 8px;
+}
+.project-title {
+  font-family: var(--font-display); font-size: 28px; color: var(--white);
+  margin-bottom: 12px; letter-spacing: 0.02em;
+}
+.project-desc {
+  font-size: 14px; color: var(--grey); line-height: 1.7; margin-bottom: 20px;
+}
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  padding: 4px 12px; border: 1px solid rgba(255,106,0,0.3);
+  font-family: var(--font-mono); font-size: 10px; color: var(--orange);
+  letter-spacing: 0.1em;
+}
+.project-glow {
+  position: absolute; top: -60px; right: -60px; width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(255,106,0,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ============================
+   CERTIFICATES
+=============================== */
+#certificates { background: var(--deep); }
+.certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cert-card {
+  border: 1px solid var(--border); background: var(--card-bg);
+  padding: 0; position: relative; overflow: hidden; cursor: none;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.cert-card:hover {
+  border-color: var(--orange); transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(255,106,0,0.15);
+}
+.cert-image {
+  width: 100%; height: 160px; object-fit: cover; display: block;
+  transition: transform 0.4s;
+}
+.cert-card:hover .cert-image { transform: scale(1.06); }
+.cert-image-placeholder {
+  width: 100%; height: 160px; background: linear-gradient(135deg, rgba(255,106,0,0.15), rgba(255,106,0,0.03));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; transition: transform 0.4s;
+}
+.cert-card:hover .cert-image-placeholder { transform: scale(1.06); }
+.cert-body { padding: 20px 20px 24px; }
+.cert-issuer {
+  font-family: var(--font-mono); font-size: 10px; color: var(--orange);
+  letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px;
+}
+.cert-name {
+  font-size: 15px; font-weight: 600; color: var(--white); line-height: 1.3;
+  margin-bottom: 8px;
+}
+.cert-date { font-family: var(--font-mono); font-size: 10px; color: var(--grey); }
+.cert-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--orange); color: #000;
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em;
+  padding: 3px 8px;
+}
+
+/* MODAL */
+#cert-modal {
+  position: fixed; inset: 0; z-index: 9995;
+  background: rgba(0,0,0,0.92); display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+#cert-modal.open { opacity: 1; pointer-events: all; }
+.modal-inner {
+  position: relative; max-width: 700px; width: 90%;
+  border: 1px solid var(--orange); background: #0a0700;
+  transform: scale(0.9); transition: transform 0.3s;
+}
+#cert-modal.open .modal-inner { transform: scale(1); }
+.modal-img { width: 100%; display: block; max-height: 70vh; object-fit: contain; }
+.modal-placeholder {
+  width: 100%; height: 340px; background: linear-gradient(135deg, rgba(255,106,0,0.15), rgba(255,106,0,0.03));
+  display: flex; align-items: center; justify-content: center; font-size: 80px;
+}
+.modal-info { padding: 24px; }
+.modal-title { font-family: var(--font-display); font-size: 28px; color: var(--white); }
+.modal-subtitle { font-family: var(--font-mono); font-size: 12px; color: var(--orange); margin-top: 6px; }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--orange); color: #000; border: none; cursor: none;
+  width: 32px; height: 32px; font-size: 18px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ============================
+   TIMELINE
+=============================== */
+#timeline { }
+.timeline-track {
+  position: relative; padding-left: 48px; max-width: 700px;
+}
+.timeline-track::before {
+  content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+  width: 1px; background: linear-gradient(to bottom, var(--orange), transparent);
+}
+.timeline-item { position: relative; padding-bottom: 52px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -44px; top: 6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--orange); box-shadow: 0 0 10px var(--orange);
+}
+.timeline-year {
+  font-family: var(--font-mono); font-size: 11px; color: var(--orange);
+  letter-spacing: 0.15em; margin-bottom: 6px;
+}
+.timeline-role {
+  font-family: var(--font-display); font-size: 28px; color: var(--white);
+  line-height: 1.1; margin-bottom: 8px;
+}
+.timeline-desc { font-size: 14px; color: var(--grey); line-height: 1.7; }
+
+/* ============================
+   CONTACT
+=============================== */
+#contact { background: var(--deep); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.contact-links { display: flex; flex-direction: column; gap: 20px; }
+.contact-link {
+  display: flex; align-items: center; gap: 20px;
+  padding: 20px 24px; border: 1px solid var(--border);
+  background: var(--card-bg); transition: all 0.3s; cursor: none;
+}
+.contact-link:hover { border-color: var(--orange); transform: translateX(6px); box-shadow: 0 0 20px var(--orange-glow); }
+.contact-icon { font-size: 22px; }
+.contact-detail { flex: 1; }
+.contact-type { font-family: var(--font-mono); font-size: 10px; color: var(--orange); letter-spacing: 0.15em; }
+.contact-value { font-size: 15px; color: var(--white); margin-top: 3px; }
+
+/* ============================
+   MESSAGE FORM
+=============================== */
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-family: var(--font-mono); font-size: 10px;
+  color: var(--orange); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px;
+}
+.form-group input, .form-group textarea {
+  width: 100%; background: rgba(255,106,0,0.04);
+  border: 1px solid var(--border); color: var(--white);
+  padding: 14px 16px; font-family: var(--font-body); font-size: 15px;
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+.form-group input:focus, .form-group textarea:focus {
+  border-color: var(--orange); box-shadow: 0 0 12px var(--orange-glow);
+}
+.form-group textarea { min-height: 120px; }
+.form-submit {
+  width: 100%; padding: 16px; background: var(--orange); color: #000;
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.15em;
+  text-transform: uppercase; border: none; cursor: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--orange-glow); }
+.form-msg { font-family: var(--font-mono); font-size: 12px; color: var(--orange); margin-top: 12px; min-height: 16px; }
+
+/* ============================
+   FOOTER
+=============================== */
+footer {
+  padding: 32px 48px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-left { font-family: var(--font-mono); font-size: 11px; color: var(--grey); }
+.footer-right { font-family: var(--font-mono); font-size: 11px; color: var(--grey); }
+.footer-right span { color: var(--orange); }
+
+/* ============================
+   RESPONSIVE
+=============================== */
+@media (max-width: 900px) {
+  nav { padding: 20px 24px; }
+  .nav-links { gap: 20px; }
+  section { padding: 80px 24px; }
+  #hero { padding: 0 24px; }
+  .hero-name { font-size: clamp(52px, 14vw, 100px); }
+  #about .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+}
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .certs-grid { grid-template-columns: 1fr; }
+  .hero-cta { flex-direction: column; }
+  .about-stats { grid-template-columns: 1fr; }
+}
+
+/* HOVER EASTER EGGS */
+[data-hover-msg] { position: relative; }
+[data-hover-msg]::after {
+  content: attr(data-hover-msg);
+  position: absolute; bottom: calc(100% + 8px); left: 0;
+  font-family: var(--font-mono); font-size: 10px; color: var(--orange);
+  background: rgba(0,0,0,0.9); border: 1px solid var(--border);
+  padding: 4px 10px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  z-index: 100;
+}
+[data-hover-msg]:hover::after { opacity: 1; }
+
+/* glitch animation on hero name hover */
+.hero-name:hover { animation: glitch 0.4s; }
+@keyframes glitch {
+  0%,100% { text-shadow: none; }
+  20% { text-shadow: 3px 0 var(--orange), -3px 0 #fff; }
+  40% { text-shadow: -3px 0 var(--orange), 3px 0 #fff; }
+  60% { text-shadow: 3px 0 var(--orange); }
+  80% { text-shadow: -2px 0 #fff; }
+}
+
+/* Scanline effect on section bg */
+#skills::after, #certificates::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,106,0,0.01) 2px, rgba(255,106,0,0.01) 4px);
+}
+#skills, #certificates { position: relative; }
+
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Noise -->
+<div id="noise"></div>
+
+<!-- CERT MODAL -->
+<div id="cert-modal">
+  <div class="modal-inner">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">MUN<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certificates">Certs</a>
+    <a href="#timeline">Journey</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+
+  <!-- Particles injected by JS -->
+
+  <div class="hero-tag" data-hover-msg="[ root@munavar:~$ ]">
+    Cybersecurity + AppSec Engineer
+  </div>
+
+  <h1 class="hero-name">
+    MUNAVAR<br/><span class="orange">M A</span>
+  </h1>
+
+  <p class="hero-tagline">"Breaking systems to secure them."</p>
+  <p class="hero-subtitle">Cybersecurity Enthusiast &nbsp;|&nbsp; AppSec Learner &nbsp;|&nbsp; CTF Player</p>
+
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary" data-hover-msg="Let's see what I've built">View Projects</a>
+    <a href="#contact" class="btn-secondary">Get In Touch</a>
+  </div>
+
+  <div class="hero-scroll-hint">Scroll to explore</div>
+</section>
+
+<!-- TERMINAL TICKER -->
+<div id="terminal-strip">
+  <div class="terminal-inner" id="ticker">
+    <div class="terminal-item"><span class="prompt">$</span> nmap -sV --script vuln target.com</div>
+    <div class="terminal-item"><span class="prompt">$</span> burpsuite --intercept-proxy</div>
+    <div class="terminal-item"><span class="prompt">$</span> gobuster dir -u https://target.com -w /wordlist.txt</div>
+    <div class="terminal-item"><span class="prompt">$</span> frida -U -f com.app.target</div>
+    <div class="terminal-item"><span class="prompt">$</span> wazuh-agent --enroll --server siem.local</div>
+    <div class="terminal-item"><span class="prompt">$</span> python3 exploit.py --rhost 10.10.10.1 --lhost 0.0.0.0</div>
+    <div class="terminal-item"><span class="prompt">$</span> sqlmap -u "https://site.com/?id=1" --dbs</div>
+    <div class="terminal-item"><span class="prompt">$</span> metasploit > use exploit/multi/handler</div>
+    <!-- duplicate for infinite scroll -->
+    <div class="terminal-item"><span class="prompt">$</span> nmap -sV --script vuln target.com</div>
+    <div class="terminal-item"><span class="prompt">$</span> burpsuite --intercept-proxy</div>
+    <div class="terminal-item"><span class="prompt">$</span> gobuster dir -u https://target.com -w /wordlist.txt</div>
+    <div class="terminal-item"><span class="prompt">$</span> frida -U -f com.app.target</div>
+    <div class="terminal-item"><span class="prompt">$</span> wazuh-agent --enroll --server siem.local</div>
+    <div class="terminal-item"><span class="prompt">$</span> python3 exploit.py --rhost 10.10.10.1 --lhost 0.0.0.0</div>
+    <div class="terminal-item"><span class="prompt">$</span> sqlmap -u "https://site.com/?id=1" --dbs</div>
+    <div class="terminal-item"><span class="prompt">$</span> metasploit > use exploit/multi/handler</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">About</div>
+    <div class="section-title">THE<br/><span class="orange">HACKER</span><br/>STORY</div>
+  </div>
+  <div class="about-grid">
+    <div class="about-story reveal reveal-delay-1">
+      <p>I don't just study cybersecurity. I <span class="highlight">live it</span> — the late nights chasing a misconfigured endpoint, the dopamine hit of a successful payload, the quiet satisfaction of patching what I just broke.</p>
+      <p>My journey started with curiosity. A BA in Sociology taught me how humans think, how systems fail, how trust is exploited. Now I weaponize that understanding as an <span class="highlight">AppSec learner and CTF player</span> who sees every application as a story waiting to be rewritten.</p>
+      <p>I'm pursuing my BCA while building real tools — recon scripts, HIDS setups, phishing simulators. I don't wait for permission to learn. I <span class="highlight">break, study, fix, repeat.</span></p>
+      <p>If you need someone who understands the <span class="highlight">attacker's mindset</span> to secure your systems — you've found your person.</p>
+    </div>
+    <div class="about-stats reveal reveal-delay-2">
+      <div class="stat-box" data-hover-msg="and counting...">
+        <div class="stat-number">7+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div class="stat-box" data-hover-msg="CTF & training platforms">
+        <div class="stat-number">4+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-box" data-hover-msg="offensive + defensive">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Tools Mastered</div>
+      </div>
+      <div class="stat-box" data-hover-msg="BCA ongoing">
+        <div class="stat-number">2026</div>
+        <div class="stat-label">Academic Year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">Skills</div>
+    <div class="section-title">ATTACK<br/><span class="orange">SURFACE</span></div>
+  </div>
+
+  <div class="skills-categories">
+    <div class="reveal reveal-delay-1">
+      <div class="skill-category-title">Offensive Security</div>
+      <div class="skill-grid">
+        <div class="skill-chip" data-hover-msg="OWASP Top 10">Burp Suite</div>
+        <div class="skill-chip" data-hover-msg="Web scanner">OWASP ZAP</div>
+        <div class="skill-chip" data-hover-msg="Network recon">Nmap</div>
+        <div class="skill-chip" data-hover-msg="Exploitation FW">Metasploit</div>
+        <div class="skill-chip" data-hover-msg="Dir brute force">Gobuster</div>
+        <div class="skill-chip" data-hover-msg="Web vulnerability scanner">Nikto</div>
+        <div class="skill-chip" data-hover-msg="SQL injection">SQLMap</div>
+        <div class="skill-chip" data-hover-msg="MITM attacks">Ettercap</div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="skill-category-title">Mobile Security</div>
+      <div class="skill-grid">
+        <div class="skill-chip" data-hover-msg="Static + dynamic">MobSF</div>
+        <div class="skill-chip" data-hover-msg="Dynamic instrumentation">Frida</div>
+        <div class="skill-chip" data-hover-msg="APK decompiler">JADX</div>
+        <div class="skill-chip" data-hover-msg="Android emulator">Genymotion</div>
+        <div class="skill-chip" data-hover-msg="ADB tricks">ADB</div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-3">
+      <div class="skill-category-title">Monitoring & Defense</div>
+      <div class="skill-grid">
+        <div class="skill-chip" data-hover-msg="Packet analysis">Wireshark</div>
+        <div class="skill-chip" data-hover-msg="SIEM stack">ELK Stack</div>
+        <div class="skill-chip" data-hover-msg="Intrusion detection">Wazuh</div>
+        <div class="skill-chip" data-hover-msg="Host IDS">OSSEC</div>
+        <div class="skill-chip" data-hover-msg="Log analysis">Kibana</div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-4">
+      <div class="skill-category-title">Programming</div>
+      <div class="skill-grid">
+        <div class="skill-chip" data-hover-msg="Automation & exploits">Python</div>
+        <div class="skill-chip" data-hover-msg="APK analysis">Java</div>
+        <div class="skill-chip" data-hover-msg="UI styling">CSS</div>
+        <div class="skill-chip" data-hover-msg="Packet crafting">Scapy</div>
+        <div class="skill-chip" data-hover-msg="Shell scripting">Bash</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="section-label">Projects</div>
+    <div class="section-title">CASE<br/><span class="orange">STUDIES</span></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal reveal-delay-1" data-secret="[ access granted ]">
+      <div class="project-glow"></div>
+      <div class="project-number">01</div>
+      <div class="project-title">Recon Automation Tool</div>
+      <div class="project-desc">Full-stack reconnaissance pipeline automating subdomain discovery, port scanning, web fingerprinting, and vulnerability correlation. Outputs structured threat reports in JSON/HTML.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">Nmap</span><span class="tag">Gobuster</span><span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2" data-secret="[ user hooked ]">
+      <div class="project-glow"></div>
+      <div class="project-number">02</div>
+      <div class="project-title">Phishing Attack Simulator</div>
+      <div class="project-desc">Controlled phishing simulation platform for security awareness training. Clones real login pages, tracks clicks and credentials (ethically), and generates awareness reports.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Social Eng</span><span class="tag">OSINT</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1" data-secret="[ threat detected ]">
+      <div class="project-glow"></div>
+      <div class="project-number">03</div>
+      <div class="project-title">HIDS Implementation</div>
+      <div class="project-desc">Host-based Intrusion Detection System built with Wazuh + ELK Stack. Custom rules, real-time alerting via Slack/email, and an interactive Kibana dashboard for SOC workflows.</div>
+      <div class="project-tags">
+        <span class="tag">Wazuh</span><span class="tag">ELK</span><span class="tag">SIEM</span><span class="tag">Kibana</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2" data-secret="[ 0x90 NOP sled ]">
+      <div class="project-glow"></div>
+      <div class="project-number">04</div>
+      <div class="project-title">Vulnerability Scanner</div>
+      <div class="project-desc">Custom web scanner detecting SQL injection vectors, missing security headers (CSP, HSTS, X-Frame-Options), exposed endpoints, and insecure cookies — with a clean HTML report output.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">Requests</span><span class="tag">SQLi</span><span class="tag">AppSec</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1" data-secret="[ policy enforced ]">
+      <div class="project-glow"></div>
+      <div class="project-number">05</div>
+      <div class="project-title">Security Policy Enforcer</div>
+      <div class="project-desc">Automated system hardening tool that audits and enforces security policies — password rules, firewall configs, SSH restrictions, and privilege escalation guards.</div>
+      <div class="project-tags">
+        <span class="tag">Bash</span><span class="tag">Python</span><span class="tag">Linux</span><span class="tag">Hardening</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2" data-secret="[ secrets locked ]">
+      <div class="project-glow"></div>
+      <div class="project-number">06</div>
+      <div class="project-title">Secrets Management Tool</div>
+      <div class="project-desc">Lightweight secrets vault with AES-256 encryption, role-based access control, and audit logging. Designed for small teams needing secure credential storage without enterprise overhead.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">AES-256</span><span class="tag">RBAC</span><span class="tag">Crypto</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1" data-secret="[ packets captured ]">
+      <div class="project-glow"></div>
+      <div class="project-number">07</div>
+      <div class="project-title">Network Packet Capturer</div>
+      <div class="project-desc">Scapy-based network traffic analyzer with protocol dissection, pattern-based anomaly detection, and live session reconstruction. Supports PCAP export and real-time filtering.</div>
+      <div class="project-tags">
+        <span class="tag">Scapy</span><span class="tag">Python</span><span class="tag">PCAP</span><span class="tag">Network</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="reveal">
+    <div class="section-label">Certifications</div>
+    <div class="section-title">CREDENTIALS<br/><span class="orange">& BADGES</span></div>
+  </div>
+  <div class="certs-grid">
+
+    <div class="cert-card reveal reveal-delay-1"
+         data-cert-title="Microsoft SOC Program"
+         data-cert-issuer="Microsoft · 2024"
+         data-cert-emoji="🛡️">
+      <div class="cert-image-placeholder">🛡️</div>
+      <div class="cert-body">
+        <div class="cert-issuer">Microsoft</div>
+        <div class="cert-name">SOC Analyst Program Certificate</div>
+        <div class="cert-date">2024</div>
+      </div>
+      <div class="cert-badge">EARNED</div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-2"
+         data-cert-title="CRTOM — Certified Red Team Operations Manager"
+         data-cert-issuer="Red Team Leaders · Dec 2025"
+         data-cert-emoji="🔴">
+      <div class="cert-image-placeholder">🔴</div>
+      <div class="cert-body">
+        <div class="cert-issuer">Red Team Leaders</div>
+        <div class="cert-name">CRTOM — Red Team Operations Manager</div>
+        <div class="cert-date">December 2025</div>
+      </div>
+      <div class="cert-badge">EARNED</div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-3"
+         data-cert-title="CTIGA — Certified Threat Intel & Gap Analyst"
+         data-cert-issuer="Red Team Leaders · Jan 2026"
+         data-cert-emoji="🎯">
+      <div class="cert-image-placeholder">🎯</div>
+      <div class="cert-body">
+        <div class="cert-issuer">Red Team Leaders</div>
+        <div class="cert-name">CTIGA — Threat Intel & Gap Analyst</div>
+        <div class="cert-date">January 2026</div>
+      </div>
+      <div class="cert-badge">EARNED</div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-1"
+         data-cert-title="CompTIA PenTest+"
+         data-cert-issuer="CompTIA · In Progress"
+         data-cert-emoji="⚡">
+      <div class="cert-image-placeholder">⚡</div>
+      <div class="cert-body">
+        <div class="cert-issuer">CompTIA</div>
+        <div class="cert-name">PenTest+ Certification</div>
+        <div class="cert-date">In Progress</div>
+      </div>
+      <div class="cert-badge" style="background:#333;color:#ff6a00;">PURSUING</div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-2"
+         data-cert-title="ISC2 Candidate"
+         data-cert-issuer="ISC2 · Active"
+         data-cert-emoji="🌐">
+      <div class="cert-image-placeholder">🌐</div>
+      <div class="cert-body">
+        <div class="cert-issuer">ISC2</div>
+        <div class="cert-name">ISC2 Candidate Member</div>
+        <div class="cert-date">Active</div>
+      </div>
+      <div class="cert-badge" style="background:#333;color:#ff6a00;">MEMBER</div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-3"
+         data-cert-title="Offenso Hackers Academy Diploma"
+         data-cert-issuer="Offenso · 2025"
+         data-cert-emoji="💀">
+      <div class="cert-image-placeholder">💀</div>
+      <div class="cert-body">
+        <div class="cert-issuer">Offenso Hackers Academy</div>
+        <div class="cert-name">Ethical Hacking Diploma</div>
+        <div class="cert-date">2025</div>
+      </div>
+      <div class="cert-badge">EARNED</div>
+    </div>
+
+    <div class="cert-card reveal reveal-delay-1"
+         data-cert-title="Seasides 2026 — Conference Participation"
+         data-cert-issuer="Seasides · 2026"
+         data-cert-emoji="🌊">
+      <div class="cert-image-placeholder">🌊</div>
+      <div class="cert-body">
+        <div class="cert-issuer">Seasides Conference</div>
+        <div class="cert-name">Security Conference Participation</div>
+        <div class="cert-date">2026</div>
+      </div>
+      <div class="cert-badge" style="background:#333;color:#ff6a00;">ATTENDED</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="reveal">
+    <div class="section-label">Journey</div>
+    <div class="section-title">THE<br/><span class="orange">STORY SO FAR</span></div>
+  </div>
+  <div class="timeline-track">
+
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-year">2026 — Present</div>
+      <div class="timeline-role">Bachelor of Computer Applications</div>
+      <div class="timeline-desc">Currently pursuing BCA with a deep focus on cybersecurity, application development, and network fundamentals. Building real tools alongside academics.</div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-2">
+      <div class="timeline-year">2025 — 2026</div>
+      <div class="timeline-role">Certifications Sprint</div>
+      <div class="timeline-desc">Earned CRTOM, CTIGA, Microsoft SOC Program, and Offenso diploma in a focused 12-month sprint. Participated in Seasides 2026 security conference.</div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-3">
+      <div class="timeline-year">2024 — 2025</div>
+      <div class="timeline-role">AppSec & CTF Deep Dive</div>
+      <div class="timeline-desc">Began exploring web application security, CTF competitions, and offensive tooling. Built first recon automation scripts and HIDS implementations.</div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-4">
+      <div class="timeline-year">2020 — 2024</div>
+      <div class="timeline-role">BA Sociology</div>
+      <div class="timeline-desc">Completed a degree understanding human systems, social engineering, and behavioral patterns — skills that now directly inform cybersecurity threat modeling and red team social tactics.</div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-year">Origin</div>
+      <div class="timeline-role">The Curiosity Ignites</div>
+      <div class="timeline-desc">Started with a simple question: "how does this actually work?" — and never stopped asking it. Every system is a puzzle. Every vulnerability is a lesson.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Contact</div>
+    <div class="section-title">LET'S<br/><span class="orange">CONNECT</span></div>
+  </div>
+  <div class="contact-grid">
+
+    <div class="contact-links reveal reveal-delay-1">
+      <a href="mailto:munavarma@example.com" class="contact-link" data-hover-msg="Open mail client">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail">
+          <div class="contact-type">Email</div>
+          <div class="contact-value">munavarma@protonmail.com</div>
+        </div>
+      </a>
+      <a href="tel:6235434085" class="contact-link" data-hover-msg="Click to call">
+        <div class="contact-icon">📱</div>
+        <div class="contact-detail">
+          <div class="contact-type">Phone</div>
+          <div class="contact-value">+91 6235 434 085</div>
+        </div>
+      </a>
+      <a href="https://github.com/MUNAVIIR/MUNAVIIR" target="_blank" rel="noopener" class="contact-link" data-hover-msg="View repositories">
+        <div class="contact-icon">💻</div>
+        <div class="contact-detail">
+          <div class="contact-type">GitHub</div>
+          <div class="contact-value">github.com/MUNAVIIR</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/munavarma" target="_blank" rel="noopener" class="contact-link" data-hover-msg="Connect professionally">
+        <div class="contact-icon">🔗</div>
+        <div class="contact-detail">
+          <div class="contact-type">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/munavarma</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="f-name" placeholder="Your name" autocomplete="off"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="f-email" placeholder="your@email.com" autocomplete="off"/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="f-msg" placeholder="Tell me about your project or opportunity..."></textarea>
+      </div>
+      <button class="form-submit" id="form-submit">Send Message →</button>
+      <div class="form-msg" id="form-feedback"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2026 Munavar M A — All rights reserved</div>
+  <div class="footer-right">Built with <span>■</span> &amp; caffeine &amp; late-night terminals</div>
+</footer>
+
+<!-- ========================
+     JAVASCRIPT
+========================== -->
+<script>
+/* CURSOR */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let cx = 0, cy = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  cx = e.clientX; cy = e.clientY;
+  cursor.style.left = cx + 'px'; cursor.style.top = cy + 'px';
+});
+function animRing() {
+  rx += (cx - rx) * 0.12;
+  ry += (cy - ry) * 0.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a, button, .skill-chip, .cert-card, .project-card, .contact-link, .stat-box').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-grow'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-grow'));
+});
+
+/* SCROLL PROGRESS */
+const bar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  bar.style.width = pct + '%';
+});
+
+/* NAV SCROLL */
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* REVEAL ON SCROLL */
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+reveals.forEach(r => obs.observe(r));
+
+/* PARTICLES */
+const heroEl = document.getElementById('hero');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  const size = Math.random() * 3 + 1;
+  p.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%; top:${Math.random()*100}%;
+    opacity:${Math.random()*0.4+0.1};
+    animation-duration:${Math.random()*6+4}s;
+    animation-delay:${Math.random()*4}s;
+  `;
+  heroEl.appendChild(p);
+}
+
+/* CERT MODAL */
+const modal = document.getElementById('cert-modal');
+const modalBody = document.getElementById('modal-body');
+document.querySelectorAll('.cert-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const title = card.dataset.certTitle;
+    const issuer = card.dataset.certIssuer;
+    const emoji = card.dataset.certEmoji;
+    modalBody.innerHTML = `
+      <div class="modal-placeholder">${emoji}</div>
+      <div class="modal-info">
+        <div class="modal-title">${title}</div>
+        <div class="modal-subtitle">${issuer}</div>
+      </div>`;
+    modal.classList.add('open');
+  });
+});
+document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+/* CONTACT FORM */
+document.getElementById('form-submit').addEventListener('click', () => {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg = document.getElementById('f-msg').value.trim();
+  const fb = document.getElementById('form-feedback');
+  if (!name || !email || !msg) {
+    fb.style.color = '#ff4444';
+    fb.textContent = '[ ERROR ] All fields required.';
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    fb.style.color = '#ff4444';
+    fb.textContent = '[ ERROR ] Invalid email format.';
+    return;
+  }
+  fb.style.color = 'var(--orange)';
+  fb.textContent = '[ SUCCESS ] Message transmitted. I\'ll respond soon.';
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-email').value = '';
+  document.getElementById('f-msg').value = '';
+});
+</script>
+</body>
+</html>
